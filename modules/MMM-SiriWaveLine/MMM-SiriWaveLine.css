@@ -1,0 +1,121 @@
+.MMM-SiriWaveLine .siri-wave-line {
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(.64, .55);
+  transform-origin: center;
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(.16, 1, .3, 1), visibility 0s 450ms;
+}
+.MMM-SiriWaveLine .siri-wave-line.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition: opacity 260ms ease, transform 520ms cubic-bezier(.16, 1, .3, 1), visibility 0s;
+}
+.MMM-SiriWaveLine canvas { display: block; max-width: 80vw; object-fit: contain; }
+/* Four thin strips avoid a fullscreen paint/compositing surface on the Pi. */
+.mirror-ready-edge { display:contents; }
+.mirror-ready-edge::before,.mirror-ready-edge::after { content:none; }
+.mirror-ready-edge-segment {
+  position:fixed; z-index:99999; pointer-events:none; opacity:0;
+  background:linear-gradient(90deg,#8cecff,#b498ff,#ef9bdc);
+}
+.mirror-ready-edge-segment[data-side="top"] { top:0; left:0; right:0; height:2px; }
+.mirror-ready-edge-segment[data-side="bottom"] { bottom:0; left:0; right:0; height:2px; }
+.mirror-ready-edge-segment[data-side="left"] { top:0; bottom:0; left:0; width:2px; background:linear-gradient(#8cecff,#b498ff,#ef9bdc); }
+.mirror-ready-edge-segment[data-side="right"] { top:0; bottom:0; right:0; width:2px; background:linear-gradient(#ef9bdc,#b498ff,#8cecff); }
+.mirror-ready-edge.is-pulsing > .mirror-ready-edge-segment { animation:mirror-ready-pulse 1200ms ease-out both; }
+@keyframes mirror-ready-pulse { 0%,100% {opacity:0} 16% {opacity:.9} 52% {opacity:.65} 78% {opacity:.25} }
+@media (prefers-reduced-motion:reduce) {
+  .mirror-ready-edge.is-pulsing > .mirror-ready-edge-segment { animation-duration:200ms; }
+}
+/* The mirror remains a black, transparent surface; type provides the hierarchy. */
+.MMM-SiriWaveLine .mirror-voice-surface {
+  --mirror-accent: #a1e2e9;
+  --mirror-muted: #82919f;
+  width: min(510px, 78vw);
+  max-height: 52vh;
+  margin: 0 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #30434b transparent;
+  text-align: center;
+  color: #edf2f5;
+  font-family: "Inter", "Avenir Next", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.MMM-SiriWaveLine .mirror-voice-surface [hidden] { display: none !important; }
+/* Separate paint layers keep text intact when the animated canvas collapses. */
+.MMM-SiriWaveLine .mirror-current-exchange { padding: 2px 6px 0; position: relative; z-index: 1; isolation: isolate; transform: translateZ(0); }
+.MMM-SiriWaveLine .mirror-utterance { margin: 0; overflow-wrap: anywhere; }
+.MMM-SiriWaveLine .mirror-role-label { display: none; }
+.MMM-SiriWaveLine .mirror-utterance-user { max-width: 430px; margin: 0 auto 16px; }
+.MMM-SiriWaveLine .mirror-utterance-user .mirror-utterance-text { color: #829099; font-size: clamp(15px, 2.1vw, 18px); font-weight: 400; line-height: 1.45; }
+.MMM-SiriWaveLine .mirror-utterance-assistant .mirror-utterance-text { color: #f0f3f5; font-size: clamp(22px, 2.8vw, 28px); font-weight: 400; line-height: 1.42; letter-spacing: -.025em; white-space: pre-wrap; display: block; max-height: 34vh; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #30434b transparent; overflow-anchor: none; }
+.MMM-SiriWaveLine .mirror-current-exchange.is-expanded .mirror-utterance-assistant .mirror-utterance-text { display: block; max-height: 38vh; overflow-y: auto; }
+.MMM-SiriWaveLine .mirror-current-exchange.has-visual .mirror-utterance-assistant .mirror-utterance-text { font-size: 19px; color: #b6c4cc; }
+.MMM-SiriWaveLine .mirror-live-status { min-height: 20px; margin: 17px 0 0; font-size: 14px; line-height: 1.4; }
+.MMM-SiriWaveLine .mirror-state-label { color: #92a9b5; }
+.MMM-SiriWaveLine .mirror-state-detail { display: none; }
+.MMM-SiriWaveLine .mirror-live-status.is-thinking .mirror-state-label { animation: mirror-thinking-pulse 2s ease-in-out infinite; }
+.MMM-SiriWaveLine .siri-wave-line { margin: 0 auto; height: 0; width: min(280px, 100%); align-items: center; overflow: hidden; transition: opacity 320ms ease, transform 420ms cubic-bezier(.16, 1, .3, 1), height 420ms ease, visibility 0s 450ms; }
+.MMM-SiriWaveLine .siri-wave-line canvas { width: 280px !important; max-width: 100%; height: auto !important; }
+.MMM-SiriWaveLine .siri-wave-line.is-visible { height: 82px; transition: opacity 260ms ease, transform 520ms cubic-bezier(.16, 1, .3, 1), height 420ms ease, visibility 0s; }
+.MMM-SiriWaveLine .mirror-answer-scenes { width: 100%; margin: 0 auto; padding: 0 6px; box-sizing: border-box; position: relative; isolation: isolate; transform: translateZ(0); }
+.MMM-SiriWaveLine .mirror-answer-scenes:empty { display: none; }
+.MMM-SiriWaveLine .mirror-answer { margin: 16px 0 0; padding: 0; border-top: 0; background: transparent; animation: mirror-text-enter 360ms ease both; overflow-wrap: anywhere; }
+.MMM-SiriWaveLine .mirror-answer h3 { margin: 0 0 9px; color: #8ca0ae; font-size: 12px; line-height: 1.4; font-weight: 500; letter-spacing: .045em; }
+.MMM-SiriWaveLine .mirror-answer-row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin: 9px 0; color: #b9c6ce; font-size: 18px; line-height: 1.4; }
+.MMM-SiriWaveLine .mirror-row-value { color: #e9f0f4; text-align: right; font-variant-numeric: tabular-nums; flex-shrink: 0; max-width: 50%; }
+.MMM-SiriWaveLine .mirror-answer-value { color: #f5f9fa; font-size: clamp(36px, 5vw, 48px); font-weight: 300; letter-spacing: -.045em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.MMM-SiriWaveLine .mirror-answer-copy { max-height: 36vh; overflow-y: auto; scrollbar-width: thin; }
+.MMM-SiriWaveLine .mirror-answer-copy p { margin: 0 0 13px; font-size: 20px; font-weight: 400; line-height: 1.5; color: #cbd6dd; white-space: pre-wrap; }
+.MMM-SiriWaveLine .mirror-answer-sources { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 0 1px; }
+.MMM-SiriWaveLine .mirror-answer-sources a { color: #7e9fab; font-size: 11px; line-height: 1.4; text-decoration: none; border-bottom: 1px solid #29434b; padding-bottom: 2px; }
+.MMM-SiriWaveLine .mirror-answer-sources a:hover, .MMM-SiriWaveLine .mirror-answer-sources a:focus-visible { color: var(--mirror-accent); border-color: var(--mirror-accent); }
+.MMM-SiriWaveLine .mirror-answer svg { display: block; width: 100%; max-height: 210px; }
+.MMM-SiriWaveLine .mirror-answer iframe { display: block; width: 100%; height: 420px; border: 0; background: transparent; }
+.MMM-SiriWaveLine .mirror-primary-scenes .mirror-answer { margin: 0 0 14px; }
+.MMM-SiriWaveLine .mirror-primary-scenes iframe { height: min(420px, 24vh); }
+.MMM-SiriWaveLine .mirror-task { margin: 14px auto 0; padding: 0; background: transparent; text-align: left; overflow-wrap: anywhere; }
+.MMM-SiriWaveLine .mirror-task.is-icon-only { display: flex; justify-content: center; }
+.MMM-SiriWaveLine .mirror-task-compact { display: flex; align-items: center; justify-content: center; gap: 11px; border: 0; border-radius: 50%; background: transparent; color: #718a98; padding: 3px; margin: 0; font: inherit; cursor: pointer; }
+.MMM-SiriWaveLine .mirror-task-compact:focus-visible { outline: 1px solid #89b3c7; outline-offset: 5px; }
+.MMM-SiriWaveLine .mirror-task-icon { display: block; width: 18px; height: 18px; opacity: .72; flex-shrink: 0; }
+.MMM-SiriWaveLine .mirror-task[data-task-state="running"] .mirror-task-icon, .MMM-SiriWaveLine .mirror-task[data-task-state="queued"] .mirror-task-icon { animation: mirror-thinking-pulse 2.2s ease-in-out infinite; }
+.MMM-SiriWaveLine .mirror-task[data-task-state="completed"] .mirror-task-compact { color: #68847f; }
+.MMM-SiriWaveLine .mirror-task.is-expanded { padding: 18px 0 0; margin-top: 18px; border-top: 1px solid #25323a; }
+.MMM-SiriWaveLine .mirror-task.is-expanded .mirror-task-compact { width: 100%; justify-content: flex-start; text-align: left; border-radius: 0; padding: 0 0 12px; }
+.MMM-SiriWaveLine .mirror-task-title { flex: 1; font-size: 15px; color: #c8d5dd; }
+.MMM-SiriWaveLine .mirror-task-compact .mirror-task-phase { max-width: 43%; font-size: 12px; line-height: 1.4; color: #7795a5; text-align: right; }
+.MMM-SiriWaveLine .mirror-task-details .mirror-task-phase { display: none; }
+.MMM-SiriWaveLine .mirror-task-details { padding-left: 29px; }
+.MMM-SiriWaveLine .mirror-task-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 10px; }
+.MMM-SiriWaveLine .mirror-task-owner { color: var(--mirror-accent); font-size: 10px; line-height: 1.4; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; }
+.MMM-SiriWaveLine .mirror-task-model { color: #607b8b; font-size: 10px; font-weight: 400; letter-spacing: .025em; }
+.MMM-SiriWaveLine .mirror-task h3 { margin: 0 0 13px; font-size: 18px; font-weight: 400; color: #d9e4ea; line-height: 1.4; letter-spacing: -.01em; }
+.MMM-SiriWaveLine .mirror-task-status { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; font-size: 13px; color: #93a8b5; line-height: 1.4; }
+.MMM-SiriWaveLine .mirror-task-elapsed { color: #5f7786; font-size: 11px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.MMM-SiriWaveLine .mirror-task-progress { height: 1px; background: #24343d; margin-top: 13px; overflow: hidden; }
+.MMM-SiriWaveLine .mirror-task-progress span { display: block; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, #a1e2e9, transparent); animation: mirror-task-travel 2.6s ease-in-out infinite; }
+.MMM-SiriWaveLine .mirror-task-events { list-style: none; margin: 15px 0 0; padding: 0 0 0 11px; border-left: 1px solid #23353e; }
+.MMM-SiriWaveLine .mirror-task-events li { position: relative; padding-left: 11px; margin: 0 0 9px; font-size: 12px; line-height: 1.4; color: #65808f; }
+.MMM-SiriWaveLine .mirror-task-events li::before { content: ""; position: absolute; width: 3px; height: 3px; left: -13px; top: .52em; border-radius: 50%; background: #426574; }
+.MMM-SiriWaveLine .mirror-task-events li:last-child { color: #9bb5c0; }
+.MMM-SiriWaveLine .mirror-task-result { margin: 14px 0 0; color: #b6c9d3; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+.MMM-SiriWaveLine .mirror-task[data-task-state="completed"] .mirror-task-phase { color: #9bd1c9; }
+.MMM-SiriWaveLine .mirror-task[data-task-state="completed"] .mirror-task-progress span { animation: none; background: #5c9d97; opacity: .55; width: 100%; }
+.MMM-SiriWaveLine .mirror-task[data-task-state="failed"] .mirror-task-phase, .MMM-SiriWaveLine .mirror-task[data-task-state="blocked"] .mirror-task-phase { color: #cfb997; }
+.MMM-SiriWaveLine .mirror-task[data-task-state="failed"] .mirror-task-progress span, .MMM-SiriWaveLine .mirror-task[data-task-state="blocked"] .mirror-task-progress span, .MMM-SiriWaveLine .mirror-task[data-task-state="cancelled"] .mirror-task-progress span, .MMM-SiriWaveLine .mirror-task[data-task-state="interrupted"] .mirror-task-progress span { animation: none; background: #516974; opacity: .5; width: 100%; }
+@keyframes mirror-thinking-pulse { 0%, 100% { opacity: .98; } 50% { opacity: .58; } }
+@keyframes mirror-text-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes mirror-task-travel { 0% { transform: translateX(-120%); opacity: 0; } 25%, 65% { opacity: .8; } 100% { transform: translateX(440%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .MMM-SiriWaveLine .mirror-voice-surface *, .MMM-SiriWaveLine .mirror-voice-surface *::before { animation: none !important; transition: none !important; }
+  .MMM-SiriWaveLine .siri-wave-line { transform: none; transition: opacity 150ms ease, visibility 0s 150ms; }
+  .MMM-SiriWaveLine .siri-wave-line.is-visible { transition: opacity 150ms ease, visibility 0s; }
+}

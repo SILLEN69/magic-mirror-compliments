@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Morgonrutt · Hallens spegel</title>
+  <link rel="stylesheet" href="../../fonts/roboto.css">
+  <link rel="stylesheet" href="hall.css">
+</head>
+<body>
+  <main class="panel" aria-label="Morgonrutt, designförhandsvisning">
+    <header class="top">
+      <span class="eyebrow">Morgonrutt</span>
+      <span class="demo">Designförhandsvisning · Exempeldata</span>
+    </header>
+    <div class="layout">
+      <section class="dispatch" aria-labelledby="departure-label">
+        <h1 id="departure-label">Avresa</h1>
+        <p class="time"><time datetime="07:39">07:39</time></p>
+        <p class="route-name">Start → Mål</p>
+        <p class="via">Exempelrutt</p>
+        <dl class="stats">
+          <div><dt>Körning</dt><dd>21 <span>min</span></dd></div>
+          <div><dt>Parkering</dt><dd>+10 <span>min</span></dd></div>
+        </dl>
+        <p class="school">Skolstart <strong>08:10</strong></p>
+        <section class="heat" aria-labelledby="heat-label">
+          <div class="heat-label" id="heat-label">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-5l2-5h12l2 5v5M4 12h16M6.5 14h1M16.5 14h1M4 16h16v2m-16-2v2"/></svg>
+            <span class="eyebrow">Saab 9-5</span>
+          </div>
+          <div class="heat-readout"><span class="heat-state">Värmer</span><span class="heat-time">0:34</span></div>
+          <div class="heat-track" aria-hidden="true"><span class="heat-fill"></span></div>
+          <p class="heat-note">Beräknad förvärmning</p>
+        </section>
+      </section>
+      <figure class="map">
+        <img src="route.svg" alt="Schematisk exempelrutt">
+        <figcaption>
+          <div class="legend"><span><i style="--swatch:var(--blue)"></i> Flyter</span><span><i style="--swatch:var(--amber)"></i> Långsamt</span><span><i style="--swatch:var(--red)"></i> Kö</span></div>
+          <p class="map-label">45° vy · Schematisk exempelbild</p>
+        </figcaption>
+      </figure>
+    </div>
+  </main>
+  <script src="preview.js" defer></script>
+</body>
+</html>

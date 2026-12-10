@@ -1,0 +1,13 @@
+--- a/__init__.py
++++ b/__init__.py
+@@ -3,2 +3,8 @@
+-from openwakeword.vad import VAD
+-from openwakeword.custom_verifier_model import train_custom_verifier
++try:
++    from openwakeword.vad import VAD
++except ImportError:
++    VAD = None  # Optional ONNX VAD is not used by the TFLite-only ARM32 runtime.
++try:
++    from openwakeword.custom_verifier_model import train_custom_verifier
++except ImportError:
++    train_custom_verifier = None  # No custom verifier/training is used.

@@ -1,0 +1,20 @@
+.MMM-OutdoorTemperature { margin-top: 24px; margin-bottom: 28px; }
+.outdoor-temperature { color: #fff; text-align: left; font-weight: 300; line-height: 1.15; }
+.outdoor-temperature * { box-sizing: border-box; }
+.outdoor-temperature .ot-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+.outdoor-temperature .ot-label { color: #a1a9ae; font-size: 11px; font-weight: 500; letter-spacing: .2em; }
+.outdoor-temperature .ot-period { color: #636d74; font-size: 10px; font-weight: 400; letter-spacing: .12em; }
+.outdoor-temperature .ot-current { display: flex; align-items: baseline; height: 73px; gap: 4px; }
+.outdoor-temperature .ot-value { font-size: 62px; font-weight: 300; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.outdoor-temperature .ot-unit { font-size: 20px; color: #fff; margin-left: 2px; font-weight: 300; }
+.outdoor-temperature .ot-trend { margin-left: auto; padding-left: 16px; color: #82c8ce; font-size: 13px; font-weight: 400; letter-spacing: .015em; white-space: nowrap; }
+.outdoor-temperature .ot-graph { height: 90px; width: 100%; }
+.outdoor-temperature svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.outdoor-temperature .ot-line { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.outdoor-temperature .ot-grid { stroke: #ffffff; stroke-opacity: .065; fill: none; stroke-width: .7; }
+.outdoor-temperature .ot-axis { display: flex; justify-content: space-between; padding: 0 3px; color: #626d74; font-size: 10px; font-weight: 400; }
+.outdoor-temperature .ot-extremes { display: flex; justify-content: space-between; margin-top: 16px; padding: 0 2px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.outdoor-temperature .ot-extreme-label { color: #707c83; font-size: 9px; font-weight: 500; letter-spacing: .12em; margin-right: 5px; }
+.outdoor-temperature .ot-extreme-value { color: #bdcbd1; font-weight: 400; }
+.outdoor-temperature .ot-empty { display: block; padding-top: 34px; color: #748188; font-size: 13px; }
+.outdoor-temperature .ot-status { color: #a58f74; margin-top: 10px; font-size: 10px; font-weight: 400; }

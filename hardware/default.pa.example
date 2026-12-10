@@ -1,0 +1,4 @@
+.include /etc/pulse/default.pa
+load-module module-remap-source master=alsa_input.platform-soc_sound.stereo-fallback source_name=mirror_microphone channels=1 master_channel_map=front-left channel_map=mono remix=no source_properties=device.description=MirrorMicrophone
+set-default-sink alsa_output.platform-soc_sound.stereo-fallback
+set-default-source mirror_microphone

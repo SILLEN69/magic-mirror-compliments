@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Morgonrutt · Hallens spegel</title>
+  <link rel="stylesheet" href="../../fonts/roboto.css">
+  <link rel="stylesheet" href="hall.css">
+  <style>
+    [hidden] { display:none !important; }
+    .map-frame { position:relative; }
+    .traffic-layer { position:absolute; inset:0; display:block; width:100%; height:100%; overflow:hidden; }
+    .traffic-status { color:var(--muted); font-size:15px; font-variant-numeric:tabular-nums; }
+    .traffic-status.known { color:var(--white); }
+    .heat.idle { --heat:var(--muted); }
+    .map-label .traffic-credit { color:#ecf1fa; font-family:Roboto,Arial,sans-serif; font-weight:500; }
+    .heat-fill { transform:scaleX(0); }
+    .stats dd b { font-weight:inherit; }
+  </style>
+</head>
+<body>
+  <main class="panel" aria-label="Morgonrutt" hidden>
+    <header class="top">
+      <span class="eyebrow">Morgonrutt</span>
+      <span class="traffic-status" id="traffic-status">Väntar på trafikdata</span>
+    </header>
+    <div class="layout">
+      <section class="dispatch" aria-labelledby="departure-label">
+        <h1 id="departure-label">Avresa</h1>
+        <p class="time" id="departure">—</p>
+        <p class="route-name">Start → Mål</p>
+        <p class="via">Exempelrutt</p>
+        <dl class="stats">
+          <div><dt id="drive-label">Körning</dt><dd><b id="drive">—</b> <span>min</span></dd></div>
+          <div><dt>Parkering</dt><dd><b id="parking">—</b> <span>min</span></dd></div>
+        </dl>
+        <p class="school">Skolstart <strong id="school">—</strong></p>
+        <section class="heat idle" aria-labelledby="heat-label">
+          <div class="heat-label" id="heat-label">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-5l2-5h12l2 5v5M4 12h16M6.5 14h1M16.5 14h1M4 16h16v2m-16-2v2"/></svg>
+            <span class="eyebrow">Saab 9-5</span>
+          </div>
+          <div class="heat-readout"><span class="heat-state"></span><span class="heat-time"></span></div>
+          <div class="heat-track" aria-hidden="true"><span class="heat-fill"></span></div>
+          <p class="heat-note"></p>
+        </section>
+      </section>
+      <figure class="map">
+        <div class="map-frame">
+          <img src="route.svg" alt="Schematisk exempelrutt">
+          <svg class="traffic-layer" viewBox="0 0 560 590" aria-hidden="true"></svg>
+        </div>
+        <figcaption>
+          <div class="legend"><span><i style="--swatch:var(--blue)"></i> Flyter</span><span><i style="--swatch:var(--amber)"></i> Långsamt</span><span><i style="--swatch:var(--red)"></i> Kö</span></div>
+          <p class="map-label"><span class="traffic-credit">Trafik: Google Maps</span> · Schematisk exempelbild</p>
+        </figcaption>
+      </figure>
+    </div>
+  </main>
+  <script src="live.js" defer></script>
+</body>
+</html>
