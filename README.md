@@ -4,7 +4,25 @@
 
 Dubbelknacka på ramen och fråga **”Vad är klockan?”**. Orden dyker upp på glaset och Jarvis svarar genom högtalaren. Säg **”Släck alla lampor i huset”** och följ upp med **”Sätt på dem igen”**. Med en ansluten Home Assistant-installation läser spegeln tillbaka lampornas tillstånd och berättar om någon saknas.
 
-[Bygg din egen](#bygg-din-egen) · [Kopplingsschema](#kopplingsschema) · [Prova och felsök](#prova-och-felsök) · [Hitta i koden](#hitta-i-koden)
+[Snabbstart](#snabbstart) · [Bygg din egen](#bygg-din-egen) · [Kopplingsschema](#kopplingsschema) · [Prova och felsök](#prova-och-felsök) · [Hitta i koden](#hitta-i-koden)
+
+## Snabbstart
+
+Har du redan MagicMirror² i `~/MagicMirror` på din Raspberry Pi? Koppla först in [LIS3DH och I²S-ljudet](#kopplingsschema) och aktivera I²C. Du behöver samma ljudkort och PulseAudio-enhetsnamn som i [referensbygget](#bygg-din-egen), Python 3.9–3.11, Git och en OpenAI-nyckel med åtkomst till projektets modeller.
+
+Öppna en terminal på Pi:n som samma användare som kör spegeln. Kör hela raden en gång.
+
+~~~bash
+git clone https://github.com/SILLEN69/magic-mirror-compliments ~/jarvis && bash ~/jarvis/install.sh
+~~~
+
+Ange din API-nyckel när skriptet frågar. **Starta sedan om MagicMirror som vanligt.** Om din process heter `mm` i PM2 kör du `pm2 restart mm`. Låt ramen stå still i tio sekunder. Säg ”Hey Jarvis, vad är klockan?” Avsluta med ”Hej då Jarvis” och prova två snabba knackningar.
+
+[Installationsskriptet](install.sh) kontrollerar sensorn och ljudkortet, installerar saknade paket och läser in väckordet. Det sparar en kopia av `config.js` i `~/.config/mirror-assistant/` och lägger till två moduler. Röstprogrammet och bakgrundsprocessen startar med spegeln. Hoppa över de manuella installationsstegen nedan. Vill du styra lamporna följer du [guiden för Home Assistant](#4-anslut-home-assistant).
+
+Skriptet är för första installationen. Om du redan har Jarvis, använder en konfigurationsmall eller har andra ljudenheter, läs den manuella guiden först. Om hämtningen lyckades men installationen avbröts kan du rätta felet och köra `bash ~/jarvis/install.sh` igen.
+
+## Så fungerar spegeln
 
 ~~~mermaid
 flowchart LR

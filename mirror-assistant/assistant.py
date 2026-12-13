@@ -1394,6 +1394,10 @@ def main():
             if not conversation.success:
                 raise RuntimeError("API check did not complete successfully.")
             return
+        # Only the one-command installer opts in. Existing PM2 workers stay separate.
+        manage_worker = args.daemon and Path(__file__).with_name(".manage-api-worker").is_file()
+        worker = None
+        next_worker_start = 0
         sensor = audio = conversation = terminal = controls = hub = tool_server = None
         try:
             sensor = KnockSensor()
@@ -1437,6 +1441,10 @@ def main():
             last_wake_retry = time.monotonic()
             while True:
                 now = time.monotonic()
+                if manage_worker and now >= next_worker_start and (worker is None or worker.poll() is not None):
+                    worker = subprocess.Popen([sys.executable, str(Path(__file__).with_name("api_worker.py"))],
+                                              stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+                    next_worker_start = now + 30
                 if now - last_health_tick >= 1:
                     mirror_bridge.emit({"type": "health", "at": time.time(),
                         "knock_ready": sensor.impulse.calibrated, "knock_clicks": sensor.clicks,
@@ -1529,6 +1537,7 @@ def main():
                     conversation.start()
                     cooldown = time.monotonic() + 1
         finally:
+            stop_process(worker)
             if tool_server:
                 tool_server.shutdown()
                 tool_server.server_close()
